@@ -69,7 +69,7 @@ class WalletTransaction(models.Model):
         ordering = ["-created_at"]
         constraints = [
             models.CheckConstraint(
-                condition=Q(amount__gt=0),
+                condition=Q(amount__gte=0),
                 name="wallet_transaction_amount_positive",
             ),
             models.CheckConstraint(

@@ -21,7 +21,7 @@ def add_wallet_money(user, amount):
     if amount.as_tuple().exponent != -2:
         raise ValidationError("Amount must have exactly two decimal places.")
 
-    if amount <= Decimal("0.00"):
+    if amount < Decimal("0.00"):
         raise ValidationError("Amount must be greater than zero.")
 
     if amount > MAX_TOPUP:
